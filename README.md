@@ -18,23 +18,20 @@ FITpaper.docx に
 
 ## 必要なもの
 
-TeX Live 2019 frozen や TeX Live 2020 以降であれば使えます。
+TeX Live 2020 以降であれば使えます。
 
 ### LuaLaTeX で使う場合
 
 * LuaLaTeX
 * LuaTeX-ja
 * [jlreq.cls](https://github.com/abenori/jlreq)
-    + 2018/04/11 以降が必要です。
-        - TeX Live 2018 初版に収録されているものは古くてダメですが
-          TeX Live 2018 frozen や TeX Live 2019 なら大丈夫です。
+    + 2018/05/19 以降が必要です。
+        - TeX Live 2019 以降
 * 各種フォント（本クラスファイルのデフォルト設定で使用するフォント）
     + [原ノ味フォント](https://github.com/trueroad/HaranoAjiFonts)
-        - TeX Live 2019 初版には収録されていませんが
-          TeX Live 2019 frozen や TeX Live 2020 なら収録されています。
+        - TeX Live 2020 以降
     + STIX 2
-        - TeX Live 2018 初版には収録されていなかったようですが
-          TeX Live 2018 frozen や TeX Live 2019 なら収録されているようです。
+        - TeX Live 2019 以降
     + TeX Gyre Heros
     + TeX Gyre Cursor
 
@@ -45,9 +42,8 @@ TeX Live 2019 frozen や TeX Live 2020 以降であれば使えます。
 
 * pLaTeX または upLaTeX
 * [jlreq.cls](https://github.com/abenori/jlreq)
-    + 2018/04/11 以降が必要です。
-        - TeX Live 2018 初版に収録されているものは古くてダメですが
-          TeX Live 2018 frozen や TeX Live 2019 なら大丈夫です。
+    + 2018/05/19 以降が必要です。
+        - TeX Live 2019 以降
 * 各種フォント（本クラスファイルのデフォルト設定で使用するフォント）
     + newtx
     + TeX Gyre Terms
