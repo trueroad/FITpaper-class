@@ -466,3 +466,17 @@
 \newcommand{\acknowledgment}[1]{%
   \ackbibsection{謝辞}
   #1}
+
+%%
+%% ipsjunsrt.bst対策
+%%
+
+% From ipsj.cls for ipsjunsrt.bst
+\def\：{\nobreak\protect\makebox[1\zw][l]{：}\ignorespaces}
+\def\refdatej#1{\normalfont （参照{#1}）\<}
+\def\refdatee#1{\normalfont (accessed {#1})}
+% For ipsjunsrt.bst
+\def\urlj#1{%
+\normalfont 入手先$\langle$\nobreak{#1}\nobreak$\rangle$}
+\def\urle#1{%
+\normalfont available from $\langle$\nobreak{#1}\nobreak$\rangle$}
