@@ -38,15 +38,12 @@
 %% エンジン判定
 %%
 
-\ifx\luatexversion\@undefined
-  \ifx\kanjiskip\@undefined
-    \ClassError{FITpaper}{LuaLaTeX or (u)pLaTeX is required.}{\@ehc}
-  \else
-    \let\fitclass@engine=p
-  \fi
-\else
-  \let\fitclass@engine=l
-\fi
+\RequirePackage{iftex}
+
+\ifLuaTeX\else\ifpTeX\else
+  \ClassError{FITpaper}{LuaLaTeX or (u)pLaTeX is required.}{\@ehc}
+  \expandafter\expandafter\expandafter\endinput
+\fi\fi
 
 %%
 %% クラスオプション
@@ -140,7 +137,7 @@
 % 和欧文フォントサイズ比
 % LuaLaTeX では 1: 和文を基準として欧文をフォント設定で拡大する
 \def\fitclass@jafontscale{1}
-\ifx p\fitclass@engine
+\ifptex
   % (u)pLaTeX では 0.952381 = 1/1.05: 欧文を 5 % 拡大相当にする
   \def\fitclass@jafitscale{0.952381}
 \fi
@@ -176,7 +173,7 @@
 \if@fitclass@no@ja@font
 \else
 
-\ifx l\fitclass@engine
+\ifLuaTeX
 %
 % LuaLaTeX 用和文フォント設定
 %
@@ -202,7 +199,8 @@
 \if@fitclass@no@math@font
 \else
 
-\ifx l\fitclass@engine
+\ifLuaTeX
+
 %
 % LuaLaTeX 用数式フォント設定
 %
@@ -214,9 +212,9 @@
 \RequirePackage{unicode-math}
 \unimathsetup{math-style=ISO,bold-style=ISO}
 \setmathfont[Scale=1.05]{STIX Two Math}
-\fi
 
-\ifx p\fitclass@engine
+\else\ifptex
+
 %
 % (u)pLaTeX 用数式フォント設定
 %
@@ -224,7 +222,8 @@
 %
 \RequirePackage{amsmath}
 \RequirePackage{newtxmath}
-\fi
+
+\fi\fi
 
 \fi
 
@@ -234,7 +233,8 @@
 \if@fitclass@no@lgc@font
 \else
 
-\ifx l\fitclass@engine
+\ifLuaTeX
+
 %
 % LuaLaTeX 用欧文フォント設定
 %
@@ -250,9 +250,9 @@
 \setmainfont[Scale=1.05]{STIX Two Text}
 \setsansfont[Scale=1.05]{TeX Gyre Heros}
 \setmonofont[Scale=1.05]{TeX Gyre Cursor}
-\fi
 
-\ifx p\fitclass@engine
+\else\ifptex
+
 %
 % (u)pLaTeX 用欧文フォント設定
 %
@@ -261,7 +261,8 @@
 \renewcommand{\rmdefault}{qtm}% TeX Gyre Termes
 \renewcommand{\sfdefault}{qhv}% TeX Gyre Hereos
 \renewcommand{\ttdefault}{qcr}% TeX Gyre Cursor
-\fi
+
+\fi\fi
 
 \fi
 
