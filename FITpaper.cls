@@ -477,18 +477,10 @@
 % フォントをゴシック太字からゴシックへ変更
 % 節番号のような数字をつけない、センタリング
 %
-% jlreq 2017/06/11 でセンタリングが変更になっている
-\@ifclasslater{jlreq}{2017/06/11}{%
-  % jlreq 2017/06/11 から
-  \NewBlockHeading{ackbibsection}{1}{font={\normalsize\selectfont\sffamily},%
-    lines=1, before_lines=0, after_lines=0,%
-    before_space=6bp, after_space=2pt, label_format={},%
-    align=center}}{%
-  % jlreq 2017/04/29 まで
-  \NewBlockHeading{ackbibsection}{1}{font={\normalsize\selectfont\sffamily},%
-    lines=1, before_lines=0, after_lines=0,%
-    before_space=6bp, after_space=2pt, label_format={},%
-    indent=center}}
+\NewBlockHeading{ackbibsection}{1}{font={\normalsize\selectfont\sffamily},%
+  lines=1, before_lines=0, after_lines=0,%
+  before_space=6bp, after_space=2pt, label_format={},%
+  align=center}
 \newcommand{\toclevel@ackbibsection}{1}
 
 %%
