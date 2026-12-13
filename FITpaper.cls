@@ -181,50 +181,16 @@
 % LuaLaTeX 用和文フォント設定
 %
 
-\ifnum\directlua{
-      if \LuaTeXjaversion >= 20191117.0 then
-        tex.write("1")
-      else
-        tex.write("0")
-      end
-    }>0
-  % luatexja 20191117.0 から
-  % フォントのプリセット設定に原ノ味フォントを指定可能
-
-  % LuaTeX-ja を使う
-  % （LuaLaTeX を使っていれば jlreq.cls が自動的にロードする）
-  % haranoaji: 和文フォントは原ノ味フォントを使う
-  % deluxe:    複数のウェイトを使う
-  % match:     欧文フォントのファミリ指定と連動させる
-  % nfss-only: luatexja-fontspec を使わない（メモリ・時間節約）
-  % jfm_...:   JFM は jlreq のものを使う
-  %
-  \RequirePackage[haranoaji,deluxe,match,nfssonly,%
-    jfm_yoko=jlreq,jfm_tate=jlreqv]{luatexja-preset}
-\else
-  % luatexja 20190926.0 まで
-  % フォントのプリセット設定に原ノ味フォントを指定できない
-
-  % LuaTeX-ja を使う
-  % （LuaLaTeX を使っていれば jlreq.cls が自動的にロードする）
-  % deluxe:    複数のウェイトを使う
-  % match:     欧文フォントのファミリ指定と連動させる
-  % nfss-only: luatexja-fontspec を使わない（メモリ・時間節約）
-  % jfm_...:   JFM は jlreq のものを使う
-  %
-  \RequirePackage[deluxe,match,nfssonly,%
-    jfm_yoko=jlreq,jfm_tate=jlreqv]{luatexja-preset}
-  % 和文フォントに原ノ味フォントを設定する
-  \ltjnewpreset{HaranoAji}{%
-    mc-l = HaranoAjiMincho-Light.otf,
-    mc-m = HaranoAjiMincho-Regular.otf,
-    mc-bx = HaranoAjiMincho-Bold.otf,
-    gt-m = HaranoAjiGothic-Regular.otf,
-    gt-bx = HaranoAjiGothic-Bold.otf,
-    gt-eb = HaranoAjiGothic-Heavy.otf,
-    mg-m = HaranoAjiGothic-Medium.otf}
-  \ltjapplypreset{HaranoAji}
-\fi
+% LuaTeX-ja を使う
+% （LuaLaTeX を使っていれば jlreq.cls が自動的にロードする）
+% haranoaji: 和文フォントは原ノ味フォントを使う
+% deluxe:    複数のウェイトを使う
+% match:     欧文フォントのファミリ指定と連動させる
+% nfss-only: luatexja-fontspec を使わない（メモリ・時間節約）
+% jfm_...:   JFM は jlreq のものを使う
+%
+\RequirePackage[haranoaji,deluxe,match,nfssonly,%
+  jfm_yoko=jlreq,jfm_tate=jlreqv]{luatexja-preset}
 
 \fi
 
