@@ -139,7 +139,7 @@
 \def\fitclass@jafontscale{1}
 \ifptex
   % (u)pLaTeX では 0.952381 = 1/1.05: 欧文を 5 % 拡大相当にする
-  \def\fitclass@jafitscale{0.952381}
+  \def\fitclass@jafontscale{0.952381}
 \fi
 
 \LoadClass[%
