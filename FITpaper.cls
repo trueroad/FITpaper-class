@@ -475,6 +475,7 @@
 \def\：{\nobreak\protect\makebox[1\zw][l]{：}\ignorespaces}
 \def\refdatej#1{\normalfont （参照{#1}）\<}
 \def\refdatee#1{\normalfont (accessed {#1})}
+\def\doi#1{\normalfont DOI: #1}
 % For ipsjunsrt.bst
 \def\urlj#1{%
 \normalfont 入手先$\langle$\nobreak{#1}\nobreak$\rangle$}
