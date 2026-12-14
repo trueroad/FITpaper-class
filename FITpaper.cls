@@ -242,9 +242,10 @@
 %
 % TeX Gyre を使用
 %
-\renewcommand{\rmdefault}{qtm}% TeX Gyre Termes
-\renewcommand{\sfdefault}{qhv}% TeX Gyre Hereos
-\renewcommand{\ttdefault}{qcr}% TeX Gyre Cursor
+\RequirePackage[T1]{fontenc}
+\RequirePackage{tgtermes}% TeX Gyre Termes
+\RequirePackage{tgheros}%  TeX Gyre Hereos
+\RequirePackage{tgcursor}% TeX Gyre Cursor
 
 \fi\fi
 
