@@ -194,40 +194,6 @@
 \fi
 
 %
-% 数式フォント設定
-%
-\if@fitclass@no@math@font
-\else
-
-\ifLuaTeX
-
-%
-% LuaLaTeX 用数式フォント設定
-%
-% 数式フォントは STIX 2 を使用
-% 和文と同サイズだと小さく見えるため 5% 拡大
-%
-\RequirePackage[no-math]{fontspec}
-\RequirePackage{amsmath}
-\RequirePackage{unicode-math}
-\unimathsetup{math-style=ISO,bold-style=ISO}
-\setmathfont[Scale=1.05]{STIX Two Math}
-
-\else\ifptex
-
-%
-% (u)pLaTeX 用数式フォント設定
-%
-% newtx を使用
-%
-\RequirePackage{amsmath}
-\RequirePackage{newtxmath}
-
-\fi\fi
-
-\fi
-
-%
 % 欧文 (LGC) フォント設定
 %
 \if@fitclass@no@lgc@font
@@ -261,6 +227,40 @@
 \renewcommand{\rmdefault}{qtm}% TeX Gyre Termes
 \renewcommand{\sfdefault}{qhv}% TeX Gyre Hereos
 \renewcommand{\ttdefault}{qcr}% TeX Gyre Cursor
+
+\fi\fi
+
+\fi
+
+%
+% 数式フォント設定
+%
+\if@fitclass@no@math@font
+\else
+
+\ifLuaTeX
+
+%
+% LuaLaTeX 用数式フォント設定
+%
+% 数式フォントは STIX 2 を使用
+% 和文と同サイズだと小さく見えるため 5% 拡大
+%
+\RequirePackage[no-math]{fontspec}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\unimathsetup{math-style=ISO,bold-style=ISO}
+\setmathfont[Scale=1.05]{STIX Two Math}
+
+\else\ifptex
+
+%
+% (u)pLaTeX 用数式フォント設定
+%
+% newtx を使用
+%
+\RequirePackage{amsmath}
+\RequirePackage{newtxmath}
 
 \fi\fi
 
