@@ -338,12 +338,12 @@
 
   \vspace{10bp}
 
-  {\jafontsize{12bp}{16bp}\selectfont {\fitpaper@jtitle}} \par
-  {\jafontsize{12bp}{16bp}\selectfont \sffamily {\fitpaper@etitle}} \par
+  {\jafontsize{12bp}{16bp}\selectfont{\fitpaper@jtitle}}\par
+  {\jafontsize{12bp}{16bp}\selectfont\sffamily\gtfamily{\fitpaper@etitle}}\par
 
   \vspace{5bp}
 
-  {\jafontsize{10.5bp}{14bp}\selectfont \sffamily
+  {\jafontsize{10.5bp}{14bp}\selectfont\sffamily\gtfamily
     \edef\@tempa{\noexpand\begin{tabular}{\fitpaper@authors}}\@tempa
       \fitpaper@jauthors \\
       \fitpaper@eauthors
@@ -388,13 +388,16 @@
 % フォントサイズ、行送り、前後のアキ（いずれも FITpaper.docx の設定値）
 % ゴシック太字からゴシックへ変更
 %
-\ModifyHeading{section}{font={\jafontsize{10.5bp}{12bp}\selectfont\sffamily},%
+\ModifyHeading{section}{%
+  font={\jafontsize{10.5bp}{12bp}\selectfont\sffamily\gtfamily\mdseries},%
   lines=1, before_lines=0, after_lines=0,%
   before_space=8bp, after_space=6bp}
-\ModifyHeading{subsection}{font={\jafontsize{10bp}{12bp}\selectfont\sffamily},%
+\ModifyHeading{subsection}{%
+  font={\jafontsize{10bp}{12bp}\selectfont\sffamily\gtfamily\mdseries},%
   lines=1, before_lines=0, after_lines=0,%
   before_space=6bp, after_space=6bp}
-\ModifyHeading{subsubsection}{font={\normalsize\sffamily},%
+\ModifyHeading{subsubsection}{%
+  font={\normalsize\sffamily\gtfamily\mdseries},%
   lines=1, before_lines=0, after_lines=0,%
   before_space=0pt, after_space=0pt}
 
@@ -404,8 +407,10 @@
 % 特に FITpaper.docx には設定されていないが使えるようにしておく
 % ゴシック太字からゴシックへ変更
 %
-\ModifyHeading{paragraph}{font={\normalsize\sffamily}}
-\ModifyHeading{subparagraph}{font={\normalsize\sffamily}}
+\ModifyHeading{paragraph}{%
+  font={\normalsize\sffamily\gtfamily\mdseries}}
+\ModifyHeading{subparagraph}{%
+  font={\normalsize\sffamily\gtfamily\mdseries}}
 
 %
 % caption 関係
@@ -413,8 +418,9 @@
 % フォントサイズ、行送り（いずれも FITpaper.docx の設定値）
 % フォントをゴシック太字からゴシックへ変更
 %
-\jlreqsetup{caption_font={\normalsize\selectfont\sffamily},%
-  caption_label_font={\normalsize\selectfont\sffamily}}
+\jlreqsetup{%
+  caption_font={\normalsize\sffamily\gtfamily\mdseries},%
+  caption_label_font={\normalsize\sffamily\gtfamily\mdseries}}
 
 %
 % 謝辞と参考文献
@@ -423,7 +429,8 @@
 % フォントをゴシック太字からゴシックへ変更
 % 節番号のような数字をつけない、センタリング
 %
-\NewBlockHeading{ackbibsection}{1}{font={\normalsize\selectfont\sffamily},%
+\NewBlockHeading{ackbibsection}{1}{%
+  font={\normalsize\sffamily\gtfamily\mdseries},%
   lines=1, before_lines=0, after_lines=0,%
   before_space=6bp, after_space=2pt, label_format={},%
   align=center}
