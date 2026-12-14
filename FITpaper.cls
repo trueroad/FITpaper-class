@@ -168,6 +168,25 @@
 %%
 
 %
+% LuaLaTeXでいずれかのフォント設定する場合はfontspecを読み込む
+%
+\ifLuaTeX
+  \if@fitclass@no@ja@font
+    \if@fitclass@no@lgc@font
+      \if@fitclass@no@math@font
+        % いずれのフォントも設定しないので読み込まない
+      \else
+        \RequirePackage[no-math]{fontspec}
+      \fi
+    \else
+      \RequirePackage[no-math]{fontspec}
+    \fi
+  \else
+    \RequirePackage[no-math]{fontspec}
+  \fi
+\fi
+
+%
 % 和文フォント設定
 %
 \if@fitclass@no@ja@font
@@ -212,7 +231,6 @@
 % サンセリフフォント、等幅フォントは TeX Gyre を使用
 % 和文と同サイズだと小さく見えるため 5% 拡大
 %
-\RequirePackage[no-math]{fontspec}
 \setmainfont[Scale=1.05]{STIX Two Text}
 \setsansfont[Scale=1.05]{TeX Gyre Heros}
 \setmonofont[Scale=1.05]{TeX Gyre Cursor}
@@ -246,7 +264,6 @@
 % 数式フォントは STIX 2 を使用
 % 和文と同サイズだと小さく見えるため 5% 拡大
 %
-\RequirePackage[no-math]{fontspec}
 \RequirePackage{amsmath}
 \RequirePackage{unicode-math}
 \unimathsetup{math-style=ISO,bold-style=ISO}
