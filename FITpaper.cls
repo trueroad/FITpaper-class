@@ -496,13 +496,55 @@
 %% ipsjunsrt.bst対策
 %%
 
+%
+% .bibのurlが\urlで囲われている場合といない場合の
+% 両方に対応する対策として内部マクロ\fitclass@autourlを用意する。
+% \urlがあり、かつ、引数が\urlで囲われていない場合は\urlで囲う、
+% そうでない場合は引数をそのままとする。
+%
+
+\ExplSyntaxOn
+
+% \fitclass@autourl の本定義をする内部関数 \fitclass@setup@autourl を用意
+\cs_new_protected:Npn \fitclass@setup@autourl {
+  \cs_if_exist:NTF \url {
+    % \url がある
+    \cs_set:Npn \fitclass@autourl ##1 {
+      \tl_if_blank:nF { ##1 }{
+        % 引数から前後の空白を除いた状態で先頭トークンが \url か判定
+        \tl_if_head_eq_meaning:nNTF { ##1 } \url
+          { ##1 }%       すでに \url があるので引数そのまま
+          { \url{##1} }% \url が無いので引数を \url で囲む
+      }
+    }
+  }{
+    % \url が無い：引数そのまま
+    \cs_set:Npn \fitclass@autourl ##1 { ##1 }
+  }
+}
+
+% \fitclass@autourl の仮定義（引数そのまま、本定義前でもエラーにしない）
+\cs_new:Npn \fitclass@autourl #1 { #1 }
+
+\ExplSyntaxOff
+
+% 本文開始時に本定義を実施
+% （プリアンブルでurlパッケージをロードするか否かで動作が変わる）
+\AtBeginDocument{\fitclass@setup@autourl}
+
+%
+% ipsjunsrt.bstで使用されている各種マクロを定義
+%
+
 % From ipsj.cls for ipsjunsrt.bst
 \def\：{\nobreak\protect\makebox[1\zw][l]{：}\ignorespaces}
 \def\refdatej#1{\normalfont （参照{#1}）\<}
 \def\refdatee#1{\normalfont (accessed {#1})}
 \def\doi#1{\normalfont DOI: #1}
-% For ipsjunsrt.bst
+% 内部マクロを使用する定義
 \def\urlj#1{%
-\normalfont 入手先$\langle$\nobreak{#1}\nobreak$\rangle$}
+  \normalfont 入手先$\langle$\nobreak{%
+    \fitclass@autourl{#1}}\nobreak$\rangle$}
 \def\urle#1{%
-\normalfont available from $\langle$\nobreak{#1}\nobreak$\rangle$}
+  \normalfont available from $\langle$\nobreak{%
+    \fitclass@autourl{#1}}\nobreak$\rangle$}
