@@ -1,9 +1,9 @@
 % -*- coding: utf-8; mode: latex; -*-
 %
-% FIT2024 向け LaTeX クラスファイル
+% FIT向けLaTeXクラスファイル
 % https://github.com/trueroad/FITpaper-class
 %
-% Copyright (C) 2018, 2019, 2022-2024 Masamichi Hosoda.
+% Copyright (C) 2018, 2019, 2022-2024, 2026 Masamichi Hosoda.
 % All rights reserved.
 %
 % Redistribution and use in source and binary forms, with or without
@@ -32,7 +32,7 @@
 %
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{FITpaper}[2024/05/08 FIT2024 paper class]
+\ProvidesClass{FITpaper}[2026/12/15 FIT paper class]
 
 %%
 %% エンジン判定

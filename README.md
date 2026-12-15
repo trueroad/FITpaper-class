@@ -1,5 +1,5 @@
 <!-- -*- coding: utf-8 -*- -->
-# FIT2024 向け LaTeX クラスファイル
+# FIT向けLaTeXクラスファイル
 
 [https://github.com/trueroad/FITpaper-class
 ](https://github.com/trueroad/FITpaper-class)
@@ -112,6 +112,19 @@ llmk を使う場合はさらに
 
 ## 履歴
 
+* 2026-12-15
+    + 「FIT向け」としてFIT2024のような年表示を取りやめ
+        - ここ何年もフォーマットは変更されていないようなので
+    + 各種改善
+        - 旧版サポート削除
+        - エンジン判定の改善
+        - フォント設定の改善
+        - ipsjunsrt.bst対応の追加
+            - .bblに出力される
+              `\：`, `\refdatej`, `\refdatee`, `\doi`, `\urlj`, `\urle`
+              といったマクロをipsj.clsに似せて定義しました。
+              さらに `\url` があって（urlパッケージなどを読み込んでいて）
+              かつ.bibでurlが `\url` で囲まれていなければ囲います。
 * 2026-06-30
     + FIT2026 向けに確認
         - フォーマットは変更されていないようです。
@@ -184,9 +197,16 @@ nidanfloat がエラーを起こす
 * 2018-04-15
     + 初版
 
+## 作者
+
+細田 真道（千葉工業大学）
+
+※本クラスファイルはFIT公式ではありません
+
 ## License
 
-Copyright (C) 2018, 2019, 2022-2024 Masamichi Hosoda. All rights reserved.
+Copyright (C) 2018, 2019, 2022-2024, 2026 Masamichi Hosoda.
+All rights reserved.
 
 License: BSD-2-Clause
 
